@@ -43,7 +43,7 @@ tokio = { version = "1", optional = true, features = ["macros", "rt-multi-thread
 reqwest = { version = "0.12", optional = true, default-features = false, features = ["json", "rustls-tls"] }
 http-body-util = { version = "0.1", optional = true }
 tracing-subscriber = { version = "0.3", optional = true, features = ["env-filter"] }
-worker = { version = "0.6", optional = true }
+worker = { version = "0.9", optional = true }
 wasm-bindgen = { version = "0.2", optional = true }
 
 [profile.release]

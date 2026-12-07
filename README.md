@@ -96,12 +96,18 @@ The container is the right deploy for bulk categorization. A Worker shares the s
 
 ## Deploy on Cloudflare
 
-The `wrangler.jsonc` in this repo publishes the container and attaches it to a custom hostname. From a machine logged into Wrangler, with Docker running:
+The `wrangler.jsonc` in this repo publishes the container and attaches it to a custom hostname. The Cloudflare login needs the `containers:write` scope (`npx wrangler login`). From a machine logged into Wrangler, with Docker running:
 
 ```bash
 npm install
 npx wrangler deploy
 printf '%s' "$LUNCH_MONEY_API_TOKEN" | npx wrangler secret put LUNCH_MONEY_API_TOKEN
+```
+
+`wrangler.worker.jsonc` deploys the same server as a Worker instead of a container. That fits the Workers runtime, and bulk updates are still batched, but a container is the better place for large labeling jobs.
+
+```bash
+npx wrangler deploy -c wrangler.worker.jsonc
 ```
 
 The hosted server sets `REQUIRE_CLIENT_TOKEN=true`, so the secret is not applied to anonymous requests. Set that variable to `false` only on a private hostname if you want the process token to be the default account.

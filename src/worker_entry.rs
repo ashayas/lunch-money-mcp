@@ -41,7 +41,7 @@ impl WorkerLunchMoney {
         req: &LmRequest,
     ) -> std::result::Result<(u16, String, Option<u64>), ApiError> {
         let url = build_url(&self.base, req)?;
-        let mut headers = Headers::new();
+        let headers = Headers::new();
         headers
             .set("Authorization", &format!("Bearer {}", self.token))
             .map_err(|err| ApiError::Network(err.to_string()))?;

@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "lunch-money-mcp",
+  "main": "build/worker/shim.mjs",
+  "compatibility_date": "2026-12-06",
+  "workers_dev": true,
+  "build": {
+    "command": "worker-build --release -- --no-default-features --features worker"
+  },
+  "vars": {
+    "REQUIRE_CLIENT_TOKEN": "true"
+  },
+  "routes": [
+    {
+      "pattern": "lunchmoney.ashaya.xyz",
+      "custom_domain": true
+    }
+  ]
+}
