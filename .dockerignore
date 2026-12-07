@@ -1,0 +1,9 @@
+target
+.git
+.github
+node_modules
+.wrangler
+.env
+.env.*
+*.md
+cloudflare

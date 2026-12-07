@@ -1,0 +1,41 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "lunch-money-mcp",
+  "main": "cloudflare/src/index.ts",
+  "compatibility_date": "2026-12-06",
+  "workers_dev": true,
+  "vars": {
+    "REQUIRE_CLIENT_TOKEN": "true"
+  },
+  "containers": [
+    {
+      "class_name": "LunchMoneyContainer",
+      "scheduling_policy": "durable_object",
+      "images": {
+        "base": {
+          "dockerfile": "./Dockerfile"
+        }
+      }
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "LUNCH_MONEY",
+        "class_name": "LunchMoneyContainer"
+      }
+    ]
+  },
+  "exports": {
+    "LunchMoneyContainer": {
+      "type": "durable-object",
+      "storage": "sqlite"
+    }
+  },
+  "routes": [
+    {
+      "pattern": "lunchmoney.ashaya.xyz",
+      "custom_domain": true
+    }
+  ]
+}

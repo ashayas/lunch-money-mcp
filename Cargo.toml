@@ -1,0 +1,53 @@
+[package]
+name = "lunch-money-mcp"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Open-source MCP server for the Lunch Money API"
+repository = "https://github.com/ashayas/lunch-money-mcp"
+readme = "README.md"
+keywords = ["mcp", "lunch-money", "finance", "cloudflare"]
+categories = ["finance", "api-bindings"]
+
+[lib]
+name = "lunch_money_mcp"
+path = "src/lib.rs"
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "lunch-money-mcp"
+path = "src/main.rs"
+required-features = ["native"]
+
+[features]
+default = ["native"]
+native = [
+    "dep:axum",
+    "dep:tokio",
+    "dep:reqwest",
+    "dep:http-body-util",
+    "dep:tracing-subscriber",
+]
+worker = ["dep:worker", "dep:wasm-bindgen"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+chrono = { version = "0.4", default-features = false, features = ["std"] }
+regex = "1"
+tracing = "0.1"
+
+axum = { version = "0.8", optional = true }
+tokio = { version = "1", optional = true, features = ["macros", "rt-multi-thread", "signal", "time"] }
+reqwest = { version = "0.12", optional = true, default-features = false, features = ["json", "rustls-tls"] }
+http-body-util = { version = "0.1", optional = true }
+tracing-subscriber = { version = "0.3", optional = true, features = ["env-filter"] }
+worker = { version = "0.6", optional = true }
+wasm-bindgen = { version = "0.2", optional = true }
+
+[profile.release]
+strip = true
+lto = "thin"
+codegen-units = 16
+opt-level = "z"

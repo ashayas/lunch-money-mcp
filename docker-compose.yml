@@ -1,0 +1,10 @@
+services:
+  lunch-money-mcp:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      LUNCH_MONEY_API_TOKEN: ${LUNCH_MONEY_API_TOKEN:-}
+      REQUIRE_CLIENT_TOKEN: ${REQUIRE_CLIENT_TOKEN:-false}
+      PORT: "8080"
+    restart: unless-stopped
